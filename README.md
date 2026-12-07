@@ -41,6 +41,10 @@ After deployment, open `/api/health` on the assigned Render URL to check the ser
 
 Startup opens `0.0.0.0:$PORT` before connecting to MongoDB and initializing order indexes. All API routes, including `/api/health`, return 503 until initialization completes, and when the database disconnects. Database server selection has a 15-second timeout; overall initialization has a 60-second deadline and exits on failure. Check earlier startup logs for missing secrets, database credentials/network access, or index initialization errors. Keep Render's health check at `/api/health` so it only routes traffic to a ready instance.
 
+## Deploy on Vercel
+
+Create a Vercel project from this repository and set its Root Directory to `Backend`. Vercel detects the Express app and runs it as a function; the app connects to MongoDB and initializes order indexes on the first request in each warm runtime. Add `MONGO_URI`, `ACCESS_TOKEN_SECRET`, `REFRESH_TOKEN_SECRET`, `CORS_ORIGINS`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` under Project Settings → Environment Variables. Set `CORS_ORIGINS` to the exact frontend origin, with no trailing slash. Use separate random JWT secrets of at least 32 bytes. Deploy, then check `/api/health` on the assigned Vercel URL. The frontend remains a separate deployment and should use that URL as its API base.
+
 ## Admin access
 
 Registration is public and requires only name, username, password, and phone number. It always creates a `customer` account. Client-supplied `role` or `adminKey` cannot grant admin privileges. No key is required. Login and refresh remain admin-only.

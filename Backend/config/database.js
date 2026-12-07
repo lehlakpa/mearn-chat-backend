@@ -6,7 +6,7 @@ dotenv.config();
 const connectDb = async () => {
     try {
         if (!process.env.MONGO_URI) {
-            throw new Error("MONGO_URI is undefined. Please check your .env file.");
+            throw new Error("MONGO_URI is undefined. Set it in Vercel Environment Variables or your local .env file.");
         }
 
         const conn = await mongoose.connect(process.env.MONGO_URI, {

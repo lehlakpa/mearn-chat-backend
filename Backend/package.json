@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "REST API backend with Auth and Product CRUD",
   "main": "index.js",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "node --watch index.js",
     "start": "node index.js",
@@ -21,6 +24,7 @@
     "express-rate-limit": "^8.7.0",
     "helmet": "^8.3.0",
     "jsonwebtoken": "^9.0.3",
+    "mongodb": "^7.10.0",
     "mongoose": "^9.1.4",
     "multer": "^2.0.2",
     "streamifier": "^0.1.1"

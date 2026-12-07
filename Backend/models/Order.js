@@ -3,7 +3,7 @@ import mongoose from "mongoose";
 export const ORDER_STATUSES = ["pending", "cancelled", "confirmed", "delivered"];
 
 const orderSchema = new mongoose.Schema({
-    requestId: { type: String, required: true, unique: true },
+    requestId: { type: String, required: true },
     requestHash: { type: String, required: true, select: false },
     product: { type: mongoose.Schema.Types.ObjectId, ref: "Product", required: true },
     productTitle: { type: String, required: true },
@@ -19,5 +19,12 @@ const orderSchema = new mongoose.Schema({
     status: { type: String, enum: ORDER_STATUSES, default: "pending" },
 },
  { timestamps: true });
+
+// Keep this definition aligned with the partial unique index already used by
+// existing deployments. Older orders without a requestId are excluded.
+orderSchema.index(
+    { requestId: 1 },
+    { unique: true, partialFilterExpression: { requestId: { $type: "string" } } },
+);
 
 export default mongoose.model("Order", orderSchema);
